@@ -34,6 +34,10 @@ The target Office application may not contain the site's web fonts or support ev
 
 ## Assets and attribution
 
-Prefer first-party assets hosted on the supplied domain. Confirm whether a logo is an SVG, raster image, CSS mask, or inline symbol before reuse. Ignore tracking pixels and incidental third-party assets. Preserve aspect ratios and do not recolor a logo unless its brand treatment clearly allows it.
+Use the logo that identifies the designated brand and select other first-party images that illustrate the brief, such as a product screenshot for a feature description or a project photograph for a case study. Skip unrelated partner marks, advertising, and tracking pixels.
+
+Follow the page’s actual image sources, including responsive image candidates, CSS backgrounds or masks, inline SVGs, and files served by the site’s CDN. Download the original asset or extract the inline graphic with its referenced shapes. Preserve its aspect ratio, colors, and transparency. If the Office format or conversion requires a raster copy, render the original at the intended display size or higher.
+
+If an image cannot be retrieved or reused, omit it and identify the missing asset at handoff. Preserve the brand name as editable text when its logo is unavailable.
 
 Record the URLs used as design sources. If access is blocked or the CSS cannot be inspected, say so and derive the style from the visible page or the user's written direction instead.
