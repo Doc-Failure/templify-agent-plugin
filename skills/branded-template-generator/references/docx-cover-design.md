@@ -11,7 +11,7 @@ Use the designated website or style brief to choose a dominant brand color, a co
 - Leave breathing room between the title group and the metadata. Near the foot, align the recipient and preparer with the title. Include dates and status only when the brief supplies them.
 - Start the proposal body on page two. Use the cover's type and accent color in the body headings or tables.
 
-Keep generated artwork off page one. Use editable type and native formatting throughout the proposal cover. The reference document may guide composition while the customer's site supplies the visual identity.
+Keep generated artwork off page one. Use editable type and native formatting for the cover text and background. When the cover repeats a body logo, embed the first-party mark and position its visible edges using the same page coordinates as the body logo. On a full-bleed cover, include the cover cell padding and paragraph indents in that calculation. The reference document may guide composition while the customer's site supplies the visual identity.
 
 Render page one and page two side by side at thumbnail size. Page one should read as a cover before its words are legible; page two should open the body. Inspect both at reading size for clipping and contrast. A heading above a large blank area or an explicit page break alone does not establish that the visual design survived. If Google Docs is the deliverable, repeat this check using a PDF exported from the actual Google Doc. Check the rendered proposal cover for images, including first-page headers and backgrounds. Repair unexpected artwork, lost fills, or broken pagination in the deliverable and re-export. If only structural inspection is available, report that limit.
 
