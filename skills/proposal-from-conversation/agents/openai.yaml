@@ -8,4 +8,4 @@ dependencies:
       value: "templify"
       description: "Select, edit, deploy, and track Google Workspace proposals"
       transport: "streamable_http"
-      url: "https://api-3cfmtpoddq-uc.a.run.app/mcp"
+      url: "https://mcp.trytemplify.com/mcp"

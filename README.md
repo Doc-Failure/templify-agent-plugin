@@ -59,7 +59,7 @@ The public Templify MCP endpoint is declared in [.mcp.json](.mcp.json):
   "mcpServers": {
     "templify": {
       "type": "http",
-      "url": "https://api-3cfmtpoddq-uc.a.run.app/mcp"
+      "url": "https://mcp.trytemplify.com/mcp"
     }
   }
 }
