@@ -89,7 +89,7 @@ python3 scripts/export-authoring-guides.py --output <service-repo>/functions/src
 python3 scripts/export-authoring-guides.py --output <service-repo>/functions/src/data/templifyAuthoringGuides.json --check
 ```
 
-The exporter includes only the maintained skill Markdown and references, checks relative reference completeness, and records a content hash. Commit the generated JSON with the service change; the backend embeds it at build time instead of fetching mutable GitHub content at runtime. Run `npm run test:mcp-authoring` and `npm run build` in the service's `functions/` directory before deployment. Repository changes alone do not update the hosted MCP endpoint: deploy the server, then reconnect or refresh the client's MCP tools and verify `get_authoring_guide` is listed. Clients connected to an older server can still use the installed plugin.
+The exporter includes the maintained skill Markdown, references and local validator, checks relative reference completeness, and records a content hash. Commit the generated JSON with the service change; the backend embeds it at build time instead of fetching mutable GitHub content at runtime. Run `npm run test:mcp-authoring` and `npm run build` in the service's `functions/` directory before deployment. Repository changes alone do not update the hosted MCP endpoint: deploy the server, then reconnect or refresh the client's MCP tools and verify `get_authoring_guide` is listed. Clients connected to an older server can still use the installed plugin.
 
 ## Published packages
 
@@ -293,7 +293,8 @@ Free accounts can deploy up to 5 tracked proposals per month, and each free depl
 | `get_google_template_selection` | Return the file selected with a Picker ticket. |
 | `inspect_google_file` | Read metadata and content (`summary` or `structure`) from a Google file. |
 | `copy_google_file` | Create an editable Drive copy without changing the source template. |
-| `upload_google_file` | Upload a local DOCX, PPTX, or XLSX and get the editable Google file. |
+| `inspect_website_brand` | Retrieve public site colors and fonts by role, plus PNG assets for offline authoring. |
+| `upload_google_file` | Accept a native host file reference or legacy Base64, validate the Office source, convert to Google and return the ID with its structural comparison. |
 | `replace_google_docs_text`, `insert_google_docs_text`, `insert_google_docs_page_break` | Replace or insert text and add cover/body page breaks in managed Docs. |
 | `format_google_docs_text`, `format_google_docs_paragraphs` | Format managed Docs text and paragraphs. |
 | `replace_google_slides_text`, `set_google_slide_text`, `format_google_slide_text` | Personalize or format managed Slides text. |

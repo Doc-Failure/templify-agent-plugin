@@ -2,6 +2,8 @@
 
 Read this reference only when the user provides a website URL.
 
+Use the Templify `inspect_website_brand` result for offline generation. Save the selected embedded resources as PNG files and compare their SHA-256 digests with the metadata. For a text-only client, request each chunk by the same URL and asset digest, beginning at offset zero. Advance to `nextOffset` until it equals `totalBytes`. If the digest changes, refresh the asset list before embedding the image. Report missing roles or inaccessible images and use the written brief where available.
+
 ## What to inspect
 
 Review the homepage and the most relevant product, service, case-study, and about pages. Inspect linked CSS and, when browser tooling permits, computed styles at representative desktop and mobile widths.
