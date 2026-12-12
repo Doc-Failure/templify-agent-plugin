@@ -18,7 +18,8 @@ def build_bundle():
     files = {}
     for name in SKILLS:
         directory = ROOT / "skills" / name
-        for path in [directory / "SKILL.md", *sorted((directory / "references").glob("*.md"))]:
+        for path in [directory / "SKILL.md", *sorted((directory / "references").glob("*.md")),
+                     *sorted((directory / "scripts").glob("*.py"))]:
             key = path.relative_to(ROOT / "skills").as_posix()
             files[key] = path.read_text(encoding="utf-8")
     for key, content in files.items():
