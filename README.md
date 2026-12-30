@@ -284,10 +284,18 @@ Ask the assistant for a summary, for example: "List my deployments and show stat
 
 Free accounts can deploy up to 5 tracked proposals per month, and each free deployment expires 7 days after creation. Pro removes the monthly deployment limit and lets you choose the expiry, or leave it open-ended. The skills always respect Templify's quota and expiry; they never bypass them.
 
+## After sharing
+
+Try “Watch the Acme proposal. If it becomes active again after three quiet days, check for a reply and draft a follow-up for my approval.” Use the same request in ChatGPT and Claude. Templify records the activity. Alerts need confirmed native event delivery or a scheduled check in a supported host. Local sessions can stop when closed. A saved watchlist alone does not run background tasks. Link activity never identifies a reader.
+
 ## MCP tools
 
 | Tool | Purpose |
 | --- | --- |
+| `watch_proposal` / `unwatch_proposal` | Manage an account watchlist. |
+| `get_proposal_activity` | Read the ordered event history with a cursor. |
+| `get_proposal_signals` | Review latest changes, optionally restricted to watched proposals. |
+| `get_follow_up_opportunities` | Identify unsigned proposals worth reviewing. |
 | `get_authoring_guide` | Read the maintained authoring skill and references before creating a proposal or template; requires the server release containing the guide integration. |
 | `choose_google_template` | Create a short-lived Google Picker link for a Docs, Slides, or Sheets template. |
 | `get_google_template_selection` | Return the file selected with a Picker ticket. |

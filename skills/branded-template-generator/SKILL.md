@@ -15,7 +15,7 @@ For a reusable template, use placeholders and deliver an adjacent personalizatio
 
 When these instructions arrive through `get_authoring_guide`, read the supplied file contents directly. Resolve relative reference links against the supplied skill path; no local installation or GitHub download is needed.
 
-Templify's core product is a Google Workspace add-on for personalizing, publishing, and tracking proposals. This free skill creates starting templates; the optional MCP integration lets an agent operate the Google workflow. Neither the add-on nor MCP is required for local generation.
+Create the finished proposal directly from the conversation. For a connected Templify workflow, use get_authoring_guide with workflow=create and the selected format. Local generation also works without a connection.
 
 Keep generation local unless the user has explicitly requested a Google handoff or publication. Honor authorization already given in the current request; presenting next steps does not authorize an upload or deployment.
 
@@ -25,57 +25,17 @@ For an authorized Google operation that needs a new MCP connection, start the ho
 
 If the user wants to supply the email in chat and the host supports an OAuth `login_hint`, pass it through the supported login flow to skip the initial page. If the host exposes its pending Templify `/oauth/authorize` URL for opening, set only the encoded `login_hint`, preserving every other parameter, including state, PKCE, client, redirect URI, and resource. Never fabricate an OAuth transaction, request tokens yourself, or store the email in shared MCP configuration. If hints are unsupported, use the browser options and explain the limitation. An email selects the sign-in route; Google or password verification establishes identity.
 
-## Terminal-safe URLs are mandatory
+## Return the result
 
-Whenever an MCP operation returns or identifies a URL, show the complete absolute URL as visible plain text. A Markdown link whose destination is hidden behind link text is never sufficient. Do not shorten, truncate, or replace a URL with a file ID.
-
-After upload, show the editable Google URL. Preserve that URL while personalizing the file and show it again after edits. After deployment, the final response must show the editable Google URL, public webpage URL, and PDF URL, each on its own line in a plain-text block exactly like this:
-
-```text
-Editable Google file: https://docs.google.com/...
-Published webpage: https://...
-PDF: https://...
-```
-
-The labels may be localized, but every value must begin with `https://` and remain directly copyable from a terminal. A clickable Markdown link may be added separately, but never instead of these raw URLs. If an MCP response supplies only an ID, use the file type and ID to construct the canonical absolute Google URL before handoff. If no valid absolute URL can be obtained, report that explicitly rather than presenting an ID as a link.
+Show the editable file link after upload or personalization. After publishing, include the editable file, public web and PDF links with clear labels and any expiry. Use clickable links where supported or full URLs in a terminal. Keep preview links separate. Never expose a private Google link to recipients.
 
 ## Establish the brief
 
-For a customer-branded proposal, identify the customer, the preparer, and the website that will supply the visual identity. Use the latest website the user designated for this proposal. When the style website is missing, ask “Which website should I use as the visual reference for this proposal?” and wait for the URL or a written style brief before designing. If the user explicitly chooses a different site as a visual reference, honor that choice and keep its role separate from customer and preparer attribution. Do not infer a domain from a company name. A fictional customer can use a supplied proxy or a written style brief.
+Use the notes, conversation or brief already supplied. Extract scope, recipient, fees, timeline and open decisions. Start a usable draft immediately when enough facts are available. Mark unresolved terms clearly. Ask a single concise question only if the answer changes the substance or the user explicitly requires missing branding.
 
-Collect only the information that is necessary to produce the requested artifact. When the user wants the design based on a company or product website but has not supplied its URL, ask for the website URL first, in a message by itself. Briefly explain that the site is used to identify the brand’s colors, typography, and voice and collect its logo and relevant images.
+Respect the requested format. Default to DOCX for a written proposal or quote, PPTX for a deck, XLSX for a pricing model. Use the designated website, provided brand assets or a written style brief. When none is given and branding is optional, use a quiet editorial layout with native type and no invented logos. Do not guess a company URL. Preserve sender and recipient roles. Use the Google gallery workflow only for a requested gallery template.
 
-When the user requests a presentation but has no design source, offer two choices before confirming the brief: create an original local PPTX with this skill, or start from a design in Google's built-in Slides template gallery. If they choose the Google-native option, route the task to `$google-slides-template-builder`; do not require a local output directory or continue this skill's OOXML workflow.
-
-Infer the purpose, audience, offer, language, tone, structure, and approximate length from the user's source content whenever they are reasonably clear. Do not ask the user to restate a template purpose that can be understood from that content. Ask a concise follow-up only for missing information that would materially change the result. Google Drive folders are outside this local-generation brief and must not be requested.
-
-Before researching or generating, present a short brief. Ask for confirmation only when material choices remain unresolved; an explicit request with sufficient inputs already authorizes generation. It must state:
-
-- the selected format: DOCX, PPTX, or XLSX;
-- the proposed structure and approximate length;
-- the style source;
-- the exact output directory.
-
-Make clarification and confirmation messages visually scannable with Markdown and colored emoji markers. Custom HTML/CSS colors and ANSI escape codes are not portable across Codex and Claude, so do not use them. Use this compact pattern:
-
-```markdown
-## 🔵 Template brief
-
-- **Format:** DOCX
-- **Structure:** Cover + 5 body sections
-- **Style source:** https://example.com
-- **Output:** `./outputs/example-report/`
-
-## 🟠 Confirmation needed
-
-Should I proceed with this setup?
-```
-
-Use `🔵` for the proposed brief, `🟠` for a decision the user must make, and `📁` when emphasizing an output location. Keep the markers restrained and never rely on color alone: always include a textual heading or label.
-
-If the user has not selected a format or Google destination type, ask which format they want and wait for the answer. Google Docs maps to DOCX, Slides to PPTX, and Sheets to XLSX for local generation followed by upload. Never default to PPTX or infer the format from words such as "template," "proposal," "report," or "presentation." If another material requirement is missing or ambiguous, propose a sensible option and ask the user to confirm it. Begin generation when the brief is sufficiently defined and honor authorization already supplied. Do not turn inferred, low-risk details into extra questions.
-
-For the destination, use the path supplied by the user. If none is supplied, use `<current-working-directory>/outputs/<project-slug>/` and state the resolved path in the brief. Interpret `<current-working-directory>` at runtime; never replace it in the published skill with the author's absolute path.
+Save to the requested destination or the host's normal output directory. Provide a download for local files. Publishing and Google upload require user authorization and are separate actions.
 
 Never invent results, testimonials, prices, dates, biographies, or statistics. Clearly label estimates, examples, and placeholders.
 
@@ -123,7 +83,7 @@ Treat every file-changing operation as unfinished until its result has been insp
 - After local generation or editing, run [scripts/validate_office.py](scripts/validate_office.py) on the final file with Python 3. In an MCP-only session, write the bundled script to a temporary file first. Pass the minimum image placements required by the brief via `--expected-images`, each selected Templify PNG digest via `--asset-sha256`, the reusable manifest via `--manifest`, and `--no-cover` only for an explicitly waived DOCX cover. Correct any failure before handoff. Then parse the OOXML package and render or open the artifact when the runtime supports it. Analyze the actual content, structure, layout, editability, and requested branding—not merely whether the file exists.
 - After `upload_google_file`, immediately call `inspect_google_file` on the returned Google file. Compare its type, title, content, structure, and page, slide, or sheet count with the validated local artifact. Correct material conversion problems when the current request authorizes Google edits; otherwise report them before continuing.
 - After each supported editing-tool call, re-inspect the affected content or structure before issuing an edit that depends on it. After the final edit, inspect the whole file at summary detail and the changed regions at structure detail.
-- After `deploy_google_file`, open and analyze the returned public web URL and PDF URL with the browsing or document-inspection capability available in the runtime. Confirm that both load, represent the intended Google file, include the expected content and pages, and have no obvious clipping, missing assets, ordering errors, or unreadable output.
+- After `deploy_google_file`, inspect the webpage using ownerPreviewUrl (or add skip_analytics=1 before opening it) and the returned PDF URL with the browsing or document-inspection capability available in the runtime. Confirm that both load, represent the intended Google file, include the expected content and pages, and have no obvious clipping, missing assets, ordering errors, or unreadable output.
 
 If a required inspection capability is unavailable, perform the strongest available structural check, state exactly what could not be visually verified, and do not claim that the unchecked representation was validated. When analysis finds a problem, fix it if the current request authorizes that file operation, then repeat the relevant inspection. Otherwise report the problem and ask before expanding scope.
 
@@ -155,13 +115,13 @@ For the add-on path, explain that the Office file must become a native Google fi
 
 For an authorized Google handoff through Templify, call Templify's `upload_google_file` with the confirmed Office filename and MIME type. Pass the host-provided file reference as `file` when available. In a programmatic MCP client, pass the bytes directly to the tool as `contentBase64` only if a file reference is unavailable. Keep binary data out of conversation text. A sandbox path alone cannot be read by the remote server. If the host cannot bind the generated file, give the user the local file and ask them to attach it for the same Templify upload. Use another connector only if the user explicitly chooses it.
 
-For a file the user supplied only for upload, set `existingFile: true`. For a newly authored file, retrieve the current server guide even if the skill is installed and supply `authoring.guideSha256` from the current `get_authoring_guide.contentSha256`, the required image count and the rendered page count when available. Read `validation.status` before continuing. For `needs_review` or `unverified`, retain the returned Google ID, inspect the existing conversion and report the specific remaining issue. Retrying an upload creates another copy. `structure_verified` covers the reported structural checks. Visually inspect the rendering separately. Never upload the manifest. Analyze the uploaded result according to the checkpoints above before returning the editable Google file URL and ID or continuing to edits or deployment. Follow the terminal-safe URL format above after upload, after personalization, and after deployment. This upload is separate from proposal personalization: do not edit any source template. When the user has already explicitly requested deployment, do not add another confirmation step before publishing or deploying the uploaded file. Analyze any deployed web and PDF representations before handoff.
+For a file the user supplied only for upload, set `existingFile: true`. For a newly authored file, retrieve the current server guide even if the skill is installed and supply `authoring.guideSha256` from the current `get_authoring_guide.contentSha256`, the required image count and the rendered page count when available. Read `validation.status` before continuing. For `needs_review` or `unverified`, retain the returned Google ID, inspect the existing conversion and report the specific remaining issue. Retrying an upload creates another copy. `structure_verified` covers the reported structural checks. Visually inspect the rendering separately. Never upload the manifest. Analyze the uploaded result according to the checkpoints above before returning the editable Google file URL and ID or continuing to edits or deployment. This upload is separate from proposal personalization: do not edit any source template. When the user has already explicitly requested deployment, do not add another confirmation step before publishing or deploying the uploaded file. Analyze any deployed web and PDF representations before handoff.
 
 For installation, packaging, and behavioral tests of this skill itself, read [references/distribution-and-testing.md](references/distribution-and-testing.md).
 
 ## Supported editing tools
 
-Use only the individually exposed editing tools. The former `apply_google_file_edits` operation is removed; do not send raw Google API commands, request arrays, or an operation selector to any replacement tool.
+Use only the individually exposed editing tools. Do not send raw Google API commands, request arrays, or an operation selector to any replacement tool.
 
 | File type | Task | Tool |
 | --- | --- | --- |
