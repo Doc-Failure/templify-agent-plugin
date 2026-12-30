@@ -89,7 +89,7 @@ python3 scripts/export-authoring-guides.py --output <service-repo>/functions/src
 python3 scripts/export-authoring-guides.py --output <service-repo>/functions/src/data/templifyAuthoringGuides.json --check
 ```
 
-The exporter includes the maintained skill Markdown, references and local validator, checks relative reference completeness, and records a content hash. Commit the generated JSON with the service change; the backend embeds it at build time instead of fetching mutable GitHub content at runtime. Run `npm run test:mcp-authoring` and `npm run build` in the service's `functions/` directory before deployment. Repository changes alone do not update the hosted MCP endpoint: deploy the server, then reconnect or refresh the client's MCP tools and verify `get_authoring_guide` is listed. Clients connected to an older server can still use the installed plugin.
+The exporter includes the maintained Markdown skills and references only. The validator stays in the versioned plugin. The exporter checks relative references and records a content hash. Commit the generated JSON with the service change; the backend embeds it at build time instead of fetching mutable GitHub content at runtime. Run `npm run test:mcp-authoring` and `npm run build` in the service's `functions/` directory before deployment. Repository changes alone do not update the hosted MCP endpoint: deploy the server, then reconnect or refresh the client's MCP tools and verify `get_authoring_guide` is listed. Clients connected to an older server can still use the installed plugin.
 
 ## Published packages
 
