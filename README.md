@@ -6,7 +6,7 @@ Templify creates branded sales proposal templates and pitch decks, turns convers
 
 - Product: https://trytemplify.com/
 - Free AI Proposal Template Generator: https://trytemplify.com/free-ai-proposal-template-generator/
-- Templify MCP: https://trytemplify.com/templify-mcp/
+- Templify MCP: https://trytemplify.com/product/mcp
 - Developer: https://www.irvito.com/
 
 Model choice and transcription are provided by your agent host (Claude Code or Codex), not by these skills. The Templify MCP server only performs deterministic Google file, deployment, and analytics operations.
